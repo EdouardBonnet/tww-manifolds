@@ -30,6 +30,13 @@
 \usepackage{overpic}
 \usepackage{enumitem}
 
+% Stack figure panels so each caption can wrap to the reader's width.
+\providecommand{\iflaxweb}{\iffalse}
+\iflaxweb
+  \renewenvironment{figure}[1][]{\par\captionsetup{type=figure}}{\par}
+  \renewenvironment{subfigure}[2][]{\par\setcaptionsubtype}{\par}
+\fi
+
 \newcommand{\altaltmanifold}{\mathscr{Q}}
 \newcommand{\altmanifold}{\mathscr{N}}
 \newcommand{\atlas}{\mathcal{A}}
@@ -317,62 +324,24 @@ We call the vertices of $\dual(R_s(\tri))$ not incident to a multi-edge \emph{or
 Sequentially contracting\footnote{Here the term `contracting' is meant in the sense of \Cref{ssec:tww}.} each pair of vertices along the path that span a multi-edge yields a \emph{red path} of length $s+1$, i.e., a path with only red edges, cf.\ \Cref{fig:refined-edge-contracted}. We refer to this process as \emph{contacting the beads} along the given refined edge.
 Although the dimension $d$ is not indicated in the notation, this shall not cause confusion. In particular, the proof is formally the same for every value of $d$.
 % lax end
-\begin{figure}[ht]
-\centering
-\begin{subfigure}{.7\textwidth}
-  \centering
-  \includegraphics[scale=\smallscale]{figures/refined-edge.pdf}
-
-  \smallskip
-  \caption{Taking the $3$-refinement of a $7$-dimensional triangulation $\tri$ at an edge of its dual graph $\dual(\tri)$. Here the two original vertices are drawn larger.}
-  \label{fig:refined-edge}
-\end{subfigure}\hfill%
-\begin{subfigure}{.25\textwidth}
-  \centering
-  \includegraphics[scale=\smallscale]{figures/refined-edge-contracted.pdf}
-
-  \smallskip
-  \caption{A red path of length four (where $4 =s+1$).}
-  \label{fig:refined-edge-contracted}
-\end{subfigure}
-
-\caption{$s$-refinement of an edge ($s=3$) and the red path obtained by contracting its beads.}
-\end{figure}
+\iflaxweb\else
+  \input{figures/refined-edge-panels}
+\fi
 
 \end{description}
 
-\begin{figure}[ht]
-\centering
-\begin{subfigure}[t]{.25\textwidth}
-  \centering
-  \includegraphics[scale=\smallscale]{figures/refinement-example-1.pdf}
+\iflaxweb\else
+  \input{figures/refined-dual-panels}
+\fi
 
-  \smallskip
-  \caption{The dual graph of a triangulated surface $\tri$.}
-\end{subfigure}\hfill%
-\begin{subfigure}[t]{.27\textwidth}
-  \centering
-  \includegraphics[scale=\smallscale]{figures/refinement-example-2.pdf}
-
-  \smallskip
-  \caption{The dual graph $\dual(R_3(\tri))$ of the $3$-refinement of $\tri$.}
-  \label{fig:refinement-example-2}
-\end{subfigure}\hfill%
-\begin{subfigure}[t]{.3\textwidth}
-  \centering
-  \includegraphics[scale=\smallscale]{figures/refinement-example-3-alt.pdf}
-
-  \smallskip
-  \caption{Contracting the beads along a refined edge of $\dual(R_3(\tri))$.}
-\end{subfigure}
-
-\smallskip
-
-\caption{The dual graphs of a 2-dimensional triangulation $\tri$ and of its 3-refinement. The four large round marks on the sub-figures b and c indicate the original vertices already present in $\dual(\tri)$.}
-\label{fig:graph-refinement}
-\end{figure}
-
-To simplify the notation, we let $G = \dual(\tri)$ and $G^\ast = \dual(\tri^\ast) = \dual(R_{2\lceil \log_2 n \rceil - 1}(\tri))$. Our goal is to show that $\tww(G^\ast) \leq 4$. First we observe that it is sufficient to prove this for the case when $n = |V(G)|$ is a power of two. Indeed, if $2^{k-1} < n < 2^k$ for some positive integer $k$, we extend $\tri$ with $2^k - n$ isolated $d$-simplices, leading to a triangulation $\tri_\blacktriangle$. (Its dual graph $\dual(\tri_\blacktriangle)$ is obtained by adding $2^k - n$ isolated vertices to $G$.) Since $\log_2 |\tri_\blacktriangle| = k = \lceil \log_2 n \rceil$, the refinement parameter remains the same. Moreover, as $G^\ast$ is an induced subgraph of $\dual(R_{2\lceil \log_2 n \rceil - 1}(\tri_\blacktriangle))$ we have that $\tww(G^\ast) \leq \tww(\dual(R_{2\lceil \log_2 n \rceil - 1}(\tri_\blacktriangle))$. Henceforth, we assume that $n = 2^k$ for some positive integer $k$.
+To simplify the notation, we let $G = \dual(\tri)$ and $G^\ast = \dual(\tri^\ast) = \dual(R_{2\lceil \log_2 n \rceil - 1}(\tri))$. Our goal is to show that $\tww(G^\ast) \leq 4$. First we observe that it is sufficient to prove this for the case when $n = |V(G)|$ is a power of two.
+\iflaxweb
+  % These two floats appear here on page 7 of the printed manuscript.
+  \par
+  \input{figures/refined-edge-panels}
+  \input{figures/refined-dual-panels}
+\fi
+Indeed, if $2^{k-1} < n < 2^k$ for some positive integer $k$, we extend $\tri$ with $2^k - n$ isolated $d$-simplices, leading to a triangulation $\tri_\blacktriangle$. (Its dual graph $\dual(\tri_\blacktriangle)$ is obtained by adding $2^k - n$ isolated vertices to $G$.) Since $\log_2 |\tri_\blacktriangle| = k = \lceil \log_2 n \rceil$, the refinement parameter remains the same. Moreover, as $G^\ast$ is an induced subgraph of $\dual(R_{2\lceil \log_2 n \rceil - 1}(\tri_\blacktriangle))$ we have that $\tww(G^\ast) \leq \tww(\dual(R_{2\lceil \log_2 n \rceil - 1}(\tri_\blacktriangle))$. Henceforth, we assume that $n = 2^k$ for some positive integer $k$.
 
 % lax begin Lax919488Proofs.DualWidth.dual_width
 Let $\orig(G^\ast) \subset V(G^\ast)$ denote the set of original vertices of $G^\ast$. We have $|\orig(G^\ast)| = n = 2^k$. Now, let $T_k$ be the complete rooted binary tree of height $k$ with all edges already colored red. Consider the trigraph $H$ obtained by first taking the disjoint union of $G^\ast$ and $T_k$, then identifying the leaves of $T_k$ with $\orig(G^\ast)$ via an arbitrary bijection. As $G^\ast$ is a subtrigraph of $H$, we have $\tww(G^\ast) \leq \tww(H)$, hence it suffices to show that $\tww(H) \leq 4$, which can be done by exhibiting a contraction sequence $H \leadsto \bullet$ that has width 4. We use essentially the same contraction sequence as in \cite[Section 3]{berge2022deciding} with the small modification that, whenever we pick a refined edge between two original vertices $u$ and $v$ of $G^\ast$, we first contract its beads (cf.~``Additional terminology'' above) before zipping it along the unique shortest path between $u$ and $v$ in $T_k$. This process is explained and illustrated on \Cref{fig:zipping}.
