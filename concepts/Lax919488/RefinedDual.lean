@@ -4,7 +4,7 @@ import Lax228581.TwinWidth
 /-!
 ---
 title: Contraction sequence for the refined dual graph
-type: theorem
+type: lemma
 ---
 Replace each dual edge by the path through its pillow simplices. The
 underlying simple graph has a contraction sequence of width at most $4$

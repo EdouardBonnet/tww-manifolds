@@ -7,6 +7,7 @@ authors:
   - name: Édouard Bonnet
     github: EdouardBonnet
   - name: Kristóf Huszár
+  - name: GPT-6.2-Astra max
 bibEntries:
   - |
     @unpublished{BonnetHuszar2026,
@@ -30,7 +31,6 @@ paper:
   folder: paper
   main: main.tex
   engine: pdflatex
-  web: false
 issue:
   repositoryId: 1320232165
   number: 240

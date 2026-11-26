@@ -4,7 +4,7 @@ import Lax228581.TwinWidth
 /-!
 ---
 title: Twin-width of a dual multigraph
-type: theorem
+type: lemma
 ---
 The initial black multiplicity between two cells counts the face gluings
 joining them, including loops. When two parts merge, each surviving part

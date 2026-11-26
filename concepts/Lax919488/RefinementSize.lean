@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 /-!
 ---
 title: Size of the refinement
-type: theorem
+type: lemma
 ---
 With $n$ simplices and $m$ face gluings, inserting $s$ pillows at each
 gluing gives $n+2sm$ simplices. Counting facet occurrences gives

@@ -3,7 +3,7 @@ import Lax919488.StackedPillows
 /-!
 ---
 title: Realization of the stacked pillow refinement
-type: theorem
+type: lemma
 ---
 In positive dimension, inserting any finite stack of pillows at every
 gluing preserves the quotient space. Under the homeomorphism, each new
