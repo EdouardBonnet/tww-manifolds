@@ -36,7 +36,7 @@ theorem bounded_twin_width_refinement {d n m : ℕ} (T : Diagram d (Fin n) (Fin 
 
 /--
 ---
-conclusion: Lax919488.RefinementBounds.two_d_refinement
+conclusion: Lax919488.RefinementSize.two_d_refinement
 ---
 Use the shorter stacks, their size estimate, and the lifted width-4 sequence.
 -/
