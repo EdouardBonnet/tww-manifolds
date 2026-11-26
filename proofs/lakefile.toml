@@ -1,0 +1,23 @@
+name = "Lax919488Proofs"
+defaultTargets = ["Lax919488Proofs"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
+
+[[require]]
+name = "Lax919488"
+path = "../concepts"
+
+[[require]]
+name = "Lax228581"
+git = "https://github.com/lax-archive/lax-submissions"
+rev = "1e200ffac8b69e63b802f0aaf1dfee79561ca39a"
+subDir = "twin-width-treewidth-separation-v433/concepts"
+
+[[lean_lib]]
+name = "Lax919488Proofs"
