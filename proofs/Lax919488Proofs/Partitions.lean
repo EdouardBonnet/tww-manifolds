@@ -122,6 +122,8 @@ theorem move_parts (p : V → A) (a b : A) :
       · simp [em, h]
     · rfl
 
+set_option genSizeOf false in
+set_option genInjectivity false in
 /-- A tail of a contraction sequence, including its initial state. -/
 structure Tail (d : ℕ) (P : Finset (Finset V)) where
   length : ℕ

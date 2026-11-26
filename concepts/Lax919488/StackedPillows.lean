@@ -46,4 +46,7 @@ def layers (n : ℕ) := 2 * Nat.clog 2 n - 1
 /-- A zero-dimensional triangulation needs no pillows. -/
 def depth (d n : ℕ) := if d = 0 then 0 else layers n
 
+/-- The shorter stacks used for the leading constant in the abstract. -/
+def shortLayers (d n : ℕ) := if d ≤ 1 ∨ n ≤ 5 then 0 else Nat.clog 2 n
+
 end Lax919488.StackedPillows

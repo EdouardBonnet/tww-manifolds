@@ -1,5 +1,11 @@
-import Lax919488Proofs.Realization
 import Lax919488Proofs.DualWidth
-import Lax919488Proofs.Multiplicities
-import Lax919488Proofs.Size
 import Lax919488Proofs.Main
+import Lax919488Proofs.Multiplicities
+import Lax919488Proofs.Pairing
+import Lax919488Proofs.Partitions
+import Lax919488Proofs.PillowGeometry
+import Lax919488Proofs.Realization
+import Lax919488Proofs.Routing
+import Lax919488Proofs.SimplexSubdivision
+import Lax919488Proofs.Size
+import Lax919488Proofs.SmallDegree

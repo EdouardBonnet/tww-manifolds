@@ -1,5 +1,7 @@
 import Lax919488.RefinedDual
 import Lax919488Proofs.Routing
+import Lax919488Proofs.SmallDegree
+import Lax919488Proofs.Pairing
 import Mathlib.Logic.Equiv.Fin.Basic
 
 namespace Lax919488Proofs.DualWidth
@@ -215,5 +217,28 @@ theorem dual_width (h : T.IsPairing) :
   · exact small T (by simp [layers,Nat.clog_of_right_le_one hn]) hn
   · have hk := Nat.clog_pos (b := 2) (n := n) (by decide) (by omega)
     exact large T (Nat.le_pow_clog (by decide) n) hk (by unfold layers; omega)
+
+/--
+---
+conclusion: Lax919488.RefinedDual.short_dual_width
+---
+Each pillow supplies two interior vertices, which can both be zipped directly
+onto the tree. A stack with one pillow per tree level therefore suffices.
+Graphs on at most 5 vertices and graphs of maximum degree at most 2 already
+have twin-width at most 4.
+-/
+theorem short_dual_width (h : T.IsPairing) :
+    HasTwinWidthAtMost (refine T (shortLayers d n)).dual 4 := by
+  by_cases small : n ≤ 5
+  · rw [shortLayers,if_pos (.inr small)]
+    exact SmallDegree.small_order _ (by simpa [Cell] using small)
+  by_cases dim : d ≤ 1
+  · rw [shortLayers,if_pos (.inl dim)]
+    rcases Nat.le_one_iff_eq_zero_or_eq_one.mp dim with rfl|rfl
+    · exact zero_dimension T h
+    · exact SmallDegree.curve _ (Pairing.valid T h)
+  · rw [shortLayers,if_neg (not_or.mpr ⟨dim,small⟩)]
+    exact large T (Nat.le_pow_clog (by decide) n)
+      (Nat.clog_pos (by decide) (by omega)) le_rfl
 
 end Lax919488Proofs.DualWidth

@@ -2,7 +2,7 @@
 
 Lax submission `lax-919488` formalizes Theorem 1 of the [manuscript by Édouard Bonnet and Kristóf Huszár](paper/manuscript.pdf). The main theorem constructs the refinement, identifies its realization with the original space, and gives a contraction sequence of width at most 4 for its dual multigraph. [Lean statement](concepts/Lax919488/RefinementBounds.lean)
 
-For a triangulation with $n$ simplices and $m$ face gluings, an $s$-stacked refinement has exactly $n+2sm$ simplices. The theorem gives the explicit upper bound from equation (2) and proves a uniform $7dn\log_2 n$ estimate for $d\ge1$ and $n\ge2$. For $n\le1$ or $d=0$ it takes the trivial refinement. [Size estimates](concepts/Lax919488/RefinementSize.lean)
+For a triangulation with $n$ simplices and $m$ face gluings, an $s$-stacked refinement has exactly $n+2sm$ simplices. The theorem gives the explicit upper bound from equation (2) and proves a uniform $7dn\log_2 n$ estimate for $d\ge1$ and $n\ge2$. For $n\le1$ or $d=0$ it takes the trivial refinement. A second theorem proves the abstract’s sharper $2dn\log_2 n$ bound for $d\ge1$ and $n\ge2$. It uses $\lceil\log_2 n\rceil$ pillows per gluing when $d\ge2$ and $n\ge6$, and the original triangulation in the other cases. For $n=1$, the logarithmic expression is zero and the trivial refinement has size $1$. [Size estimates](concepts/Lax919488/RefinementSize.lean)
 
 ## Proof
 

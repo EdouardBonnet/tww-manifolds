@@ -28,6 +28,8 @@ theorem frame_injective (p : Equiv.Perm (Corner d)) : Function.Injective (frame 
 
 variable (σ : E → Equiv.Perm (Corner d))
 
+set_option genSizeOf false in
+set_option genInjectivity false in
 /-- The core simplex and the two cells of each successive pillow on each arm. -/
 structure Charts (E : Type) (d : ℕ) (X : Type) [TopologicalSpace X] where
   core : C(Simplex d,X)
@@ -44,6 +46,8 @@ def Matches (D : E → ℕ) (A : Charts E d X) : Prop :=
     (∀ x : Simplex d, x.val 0 = 0 → tip σ A e j x = A.bead e j false x) ∧
     (∀ x : Simplex d, (∃ i : Fin d, x.val i.succ = 0) → A.bead e j false x = A.bead e j true x)
 
+set_option genSizeOf false in
+set_option genInjectivity false in
 structure Patch (D : E → ℕ) where
   loc : Charts E d (Simplex d)
   coreInj : Function.Injective loc.core

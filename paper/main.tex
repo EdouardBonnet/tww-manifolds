@@ -3,6 +3,86 @@
 \usepackage[unicode]{hyperref}
 \hypersetup{pdftitle={Bounded Twin-Width Refinement of Triangulations},
   pdfauthor={Édouard Bonnet and Kristóf Huszár}}
+% The points locate the original passages on the supplied PDF pages.
+\newcommand{\passagepoint}[3]{\put(#1,#2){\makebox(0,0)[l]{#3}}}
 \begin{document}
-\includepdf[pages=-,fitpaper=true,pagecommand={}]{manuscript.pdf}
+\includepdf[pages=1,fitpaper=true,pagecommand={},picturecommand={%
+  \setlength{\unitlength}{1bp}%
+  \passagepoint{90}{656}{%
+    % lax begin Lax919488Proofs.two_d_refinement
+  }%
+  \passagepoint{489}{609}{%
+    % lax end
+  }%
+}]{manuscript.pdf}
+\includepdf[pages=2,fitpaper=true,pagecommand={},picturecommand={%
+  \setlength{\unitlength}{1bp}%
+  \passagepoint{107}{462}{%
+    % lax begin Lax919488.RefinementBounds
+  }%
+  \passagepoint{505}{437}{%
+    % lax end
+  }%
+}]{manuscript.pdf}
+\includepdf[pages=3,fitpaper=true,pagecommand={},picturecommand={%
+  \setlength{\unitlength}{1bp}%
+  \passagepoint{91}{546}{%
+    % lax begin Lax919488.MultigraphTwinWidth
+  }%
+  \passagepoint{489}{230}{%
+    % lax end
+  }%
+}]{manuscript.pdf}
+\includepdf[pages=4,fitpaper=true,pagecommand={},picturecommand={%
+  \setlength{\unitlength}{1bp}%
+  \passagepoint{107}{741}{%
+    % lax begin Lax919488.FacePairings
+  }%
+  \passagepoint{506}{608}{%
+    % lax end
+  }%
+}]{manuscript.pdf}
+\includepdf[pages=5,fitpaper=true,pagecommand={},picturecommand={%
+  \setlength{\unitlength}{1bp}%
+  \passagepoint{91}{741}{%
+    % lax begin Lax919488.StackedPillows
+  }%
+  \passagepoint{489}{322}{%
+    % lax end
+  }%
+  \passagepoint{91}{294}{%
+    % lax begin Lax919488.PillowSubdivision
+  }%
+  \passagepoint{489}{111}{%
+    % lax end
+  }%
+}]{manuscript.pdf}
+\includepdf[pages=6,fitpaper=true,pagecommand={},picturecommand={%
+  \setlength{\unitlength}{1bp}%
+  \passagepoint{107}{505}{%
+    % lax begin Lax919488.RefinementSize
+  }%
+  \passagepoint{505}{384}{%
+    % lax end
+  }%
+}]{manuscript.pdf}
+\includepdf[pages=7,fitpaper=true,pagecommand={},picturecommand={%
+  \setlength{\unitlength}{1bp}%
+  \passagepoint{91}{474}{%
+    % lax begin Lax919488.RefinedDual
+  }%
+  \passagepoint{489}{280}{%
+    % lax end
+  }%
+}]{manuscript.pdf}
+\includepdf[pages=8,fitpaper=true,pagecommand={},picturecommand={%
+  \setlength{\unitlength}{1bp}%
+  \passagepoint{107}{738}{%
+    % lax begin Lax919488Proofs.DualWidth.dual_width
+  }%
+  \passagepoint{505}{304}{%
+    % lax end
+  }%
+}]{manuscript.pdf}
+\includepdf[pages={9,10},fitpaper=true,pagecommand={}]{manuscript.pdf}
 \end{document}

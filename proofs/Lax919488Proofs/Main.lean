@@ -34,4 +34,21 @@ theorem bounded_twin_width_refinement {d n m : ℕ} (T : Diagram d (Fin n) (Fin 
     fun hd hn => (Nat.cast_le.mpr count).trans (logarithmic_bound d n hd hn),
     lift_sequence _ (dual_width T h)⟩
 
+/--
+---
+conclusion: Lax919488.RefinementBounds.two_d_refinement
+---
+Use the shorter stacks, their size estimate, and the lifted width-4 sequence.
+-/
+theorem two_d_refinement {d n m : ℕ} (T : Diagram d (Fin n) (Fin m))
+    {M : Type} [TopologicalSpace M] (hd : 1 ≤ d) (hn : 2 ≤ n)
+    (h : T.IsPairing) (realizes : Nonempty (T.Realization ≃ₜ M)) :
+    let s := shortLayers d n
+    let U := refine T s
+    U.IsPairing ∧ U.Refines T ∧ Nonempty (U.Realization ≃ₜ M) ∧
+      (Fintype.card (Cell (Fin n) (Fin m) s) : ℝ) ≤ 2 * d * n * Real.logb 2 n ∧ WidthAtMost U 4 := by
+  obtain ⟨paired,sub⟩ := pillow_refinement T (shortLayers d n) (.inl hd) h
+  exact ⟨paired,sub,⟨sub.choose.trans realizes.some⟩,short_size T hd hn h,
+    lift_sequence _ (short_dual_width T h)⟩
+
 end Lax919488Proofs

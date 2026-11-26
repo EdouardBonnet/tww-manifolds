@@ -58,6 +58,8 @@ private theorem foldTree (n : ℕ) (p : V → ℕ) (bound : ∀ v, p v ≤ n)
         exact tree_mem (edge u v h) (fun e => ne (hv ▸ congrArg Sum.inl e))
     · exact ⟨∅, by simp, by rintro _ ⟨_,⟨u,v,hu,_,_⟩,_⟩; cases hu⟩
 
+set_option genSizeOf false in
+set_option genInjectivity false in
 /-- Original vertices have rank zero. The other vertices are numbered in the
 order in which their paths are traversed, and are sent to internal tree nodes. -/
 structure Route where

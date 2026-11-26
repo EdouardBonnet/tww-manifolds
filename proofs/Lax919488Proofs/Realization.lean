@@ -33,11 +33,6 @@ def descend (T : Diagram d V E) (F : V → C(Simplex d,X)) (ok : Agrees T F) :
   exact ⟨Quot.lift f eq,continuous_quot_lift eq
     (continuous_prod_of_discrete_left.mpr fun v => (F v).continuous)⟩
 
-@[simp] theorem descend_chart (T : Diagram d V E) (F : V → C(Simplex d,X)) (ok : Agrees T F)
-    (v : V) (x : Simplex d) : descend T F ok (T.chart v x) = F v x := rfl
-
-@[simp] private theorem frame_one (x : Simplex d) : frame 1 x = x := rfl
-
 /-- The patches in a cell are indexed by the gluings oriented out of it. -/
 abbrev Out (T : Diagram d V E) (v : V) := {e : E // (T.side e false).cell = v}
 
@@ -61,12 +56,14 @@ private theorem seam_left (T : Diagram d V E) (s : ℕ) (F : Cell V E s → C(Si
   | zero => rfl
   | succ j =>
     simp [value,seam,tip,localCharts,source,half,show j<s by omega]
+    rfl
 
 private theorem seam_right (T : Diagram d V E) (s : ℕ) (F : Cell V E s → C(Simplex d,X))
     (e : E) (j : Fin (s+1)) (x : Simplex d) :
     value F (seam T s e j true) x = if hj : j.val<s then F (.inr (e,leftHalf ⟨j.val,hj⟩)) x
       else value (fun v => F (.inl v)) (T.side e true) x := by
   by_cases hj : j.val<s <;> simp [seam,value,hj,originalSide]
+  rfl
 
 private theorem agrees_iff (T : Diagram d V E) (s : ℕ) (F : Cell V E s → C(Simplex d,X)) :
     Agrees (refine T s) F ↔

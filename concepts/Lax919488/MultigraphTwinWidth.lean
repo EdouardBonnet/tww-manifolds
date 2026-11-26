@@ -57,8 +57,8 @@ structure ContractionSequence {d : ℕ} {V E : Type} [Fintype V] [Fintype E] [De
 def WidthAtMost {d : ℕ} {V E : Type} [Fintype V] [Fintype E] [DecidableEq V]
     (T : Diagram d V E) (k : ℕ) : Prop := Nonempty (ContractionSequence T k)
 
-axiom lift_sequence {d k : ℕ} {V E : Type} [Fintype V] [Fintype E] [DecidableEq V]
-    (T : Diagram d V E) (h : HasTwinWidthAtMost T.dual k) : WidthAtMost T k
+axiom lift_sequence {d : ℕ} {V E : Type} [Fintype V] [Fintype E] [DecidableEq V]
+    (T : Diagram d V E) {k : ℕ} (h : HasTwinWidthAtMost T.dual k) : WidthAtMost T k
 
 end
 end Lax919488.MultigraphTwinWidth
