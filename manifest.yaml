@@ -31,3 +31,6 @@ paper:
   main: main.tex
   engine: pdflatex
   web: false
+issue:
+  repositoryId: 1320232165
+  number: 240
